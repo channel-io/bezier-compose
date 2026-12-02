@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Divider
 import androidx.compose.material.Scaffold
 import androidx.compose.material.Text
@@ -42,6 +44,7 @@ fun ComponentListScreen(
         onSelectModal: () -> Unit,
         onSelectConfirmModal: () -> Unit,
         onSelectSearch: () -> Unit,
+        onSelectSearchDraft: () -> Unit,
         onSelectDropdownMenu: () -> Unit,
         onSelectBottomSheetContent: () -> Unit,
 ) {
@@ -56,7 +59,8 @@ fun ComponentListScreen(
         Column(
                 modifier = Modifier
                         .padding(padding)
-                        .fillMaxSize(),
+                        .fillMaxSize()
+                        .verticalScroll(rememberScrollState()),
         ) {
             ComponentRow("Button", onClick = onSelectButton)
             Divider()
@@ -107,6 +111,8 @@ fun ComponentListScreen(
             ComponentRow("ConfirmModal", onClick = onSelectConfirmModal)
             Divider()
             ComponentRow("Search", onClick = onSelectSearch)
+            Divider()
+            ComponentRow("Search 시안 (E)", onClick = onSelectSearchDraft)
             Divider()
             ComponentRow("DropdownMenu", onClick = onSelectDropdownMenu)
             Divider()

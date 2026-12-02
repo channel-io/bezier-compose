@@ -54,6 +54,8 @@ import io.channel.bezier.compose.sample.playground.ConfirmModalPlaygroundKey
 import io.channel.bezier.compose.sample.playground.ConfirmModalPlaygroundScreen
 import io.channel.bezier.compose.sample.playground.ModalPlaygroundKey
 import io.channel.bezier.compose.sample.playground.ModalPlaygroundScreen
+import io.channel.bezier.compose.sample.playground.SearchDraftPlaygroundKey
+import io.channel.bezier.compose.sample.playground.SearchDraftPlaygroundScreen
 import io.channel.bezier.compose.sample.playground.SearchPlaygroundKey
 import io.channel.bezier.compose.sample.playground.SearchPlaygroundScreen
 import io.channel.bezier.compose.sample.playground.ProgressBarPlaygroundKey
@@ -129,6 +131,7 @@ private fun PlaygroundApp() {
                                     onSelectModal = { backStack.add(ModalPlaygroundKey) },
                                     onSelectConfirmModal = { backStack.add(ConfirmModalPlaygroundKey) },
                                     onSelectSearch = { backStack.add(SearchPlaygroundKey) },
+                                    onSelectSearchDraft = { backStack.add(SearchDraftPlaygroundKey) },
                                     onSelectDropdownMenu = { backStack.add(DropdownMenuPlaygroundKey) },
                                     onSelectBottomSheetContent = { backStack.add(BottomSheetContentPlaygroundKey) },
                             )
@@ -207,6 +210,9 @@ private fun PlaygroundApp() {
                         }
                         entry<SearchPlaygroundKey> {
                             SearchPlaygroundScreen(onBack = { backStack.removeLastOrNull() })
+                        }
+                        entry<SearchDraftPlaygroundKey> {
+                            SearchDraftPlaygroundScreen(onBack = { backStack.removeLastOrNull() })
                         }
                         entry<DropdownMenuPlaygroundKey> {
                             DropdownMenuPlaygroundScreen(onBack = { backStack.removeLastOrNull() })

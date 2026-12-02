@@ -26,5 +26,6 @@ data object TextAreaPlaygroundKey
 data object ModalPlaygroundKey
 data object ConfirmModalPlaygroundKey
 data object SearchPlaygroundKey
+data object SearchDraftPlaygroundKey
 data object DropdownMenuPlaygroundKey
 data object BottomSheetContentPlaygroundKey
