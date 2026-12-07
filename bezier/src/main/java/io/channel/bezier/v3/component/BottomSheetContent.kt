@@ -96,7 +96,7 @@ private fun BottomSheetContentHeader(
                     text = title,
                     typo = BezierTypo.HeadingSmall,
                     modifier = Modifier.fillMaxWidth(),
-                    color = BezierTheme.colorsV3.textNeutral,
+                    color = BezierTheme.colorsV3.textNeutralDefault,
                     textAlign = TextAlign.Center,
                     overflow = TextOverflow.Ellipsis,
                     maxLines = TitleMaxLines,
@@ -172,7 +172,7 @@ private fun BottomSheetContentPreviewSurface(content: @Composable () -> Unit) {
             modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp))
-                    .background(BezierTheme.colorsV3.surface),
+                    .background(BezierTheme.colorsV3.surfaceDefault),
     ) {
         content()
     }
@@ -191,7 +191,7 @@ private fun BottomSheetContentPreviewBody() {
                 text = "content",
                 typo = BezierTypo.TextMedium,
                 modifier = Modifier.padding(16.dp),
-                color = BezierTheme.colorsV3.textNeutral,
+                color = BezierTheme.colorsV3.textNeutralDefault,
         )
     }
 }

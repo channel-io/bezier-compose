@@ -76,12 +76,12 @@ fun Search(
     val focused by interactionSource.collectIsFocusedAsState()
 
     val active = enabled && focused
-    val fillColor = if (active) colors.fillGreyLight else colors.fillGrey
+    val fillColor = if (active) colors.fillGreyLight else colors.fillGreyDefault
     val borderColor = if (active) colors.stateActive else colors.stateDefault
 
-    val textStyle = remember(colors.textNeutral) {
+    val textStyle = remember(colors.textNeutralDefault) {
         TextStyle(
-                color = colors.textNeutral,
+                color = colors.textNeutralDefault,
                 fontSize = BezierTypo.TextXLarge.fontSize,
                 lineHeight = BezierTypo.TextXLarge.lineHeight,
                 letterSpacing = BezierTypo.TextXLarge.letterSpacing,
@@ -114,7 +114,7 @@ fun Search(
                 keyboardOptions = keyboardOptions,
                 keyboardActions = keyboardActions,
                 interactionSource = interactionSource,
-                cursorBrush = SolidColor(colors.textNeutral),
+                cursorBrush = SolidColor(colors.textNeutralDefault),
                 decorationBox = { innerTextField ->
                     Row(
                             modifier = Modifier.fillMaxSize(),
@@ -125,7 +125,7 @@ fun Search(
                                 modifier = Modifier.size(IconSize),
                                 imageVector = BezierIcons.Search.imageVector,
                                 contentDescription = null,
-                                tint = colors.iconNeutral,
+                                tint = colors.iconNeutralDefault,
                         )
 
                         Box(modifier = Modifier.weight(1f)) {
@@ -156,7 +156,7 @@ fun Search(
                                             ),
                                     imageVector = BezierIcons.CancelCircleFilled.imageVector,
                                     contentDescription = null,
-                                    tint = colors.iconNeutral,
+                                    tint = colors.iconNeutralDefault,
                             )
                         }
                     }
@@ -182,7 +182,7 @@ fun Search(
                 BezierText(
                         text = cancelText,
                         typo = BezierTypo.TextMedium,
-                        color = colors.textNeutral,
+                        color = colors.textNeutralDefault,
                         maxLines = 1,
                 )
             }
@@ -195,13 +195,13 @@ private fun SearchMatrix() {
     BezierTheme {
         Column(
                 modifier = Modifier
-                        .background(BezierTheme.colorsV3.surface)
+                        .background(BezierTheme.colorsV3.surfaceDefault)
                         .padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
             Text(
                     text = "hasValue = false",
-                    color = BezierTheme.colorsV3.textNeutral,
+                    color = BezierTheme.colorsV3.textNeutralDefault,
             )
             Search(
                     value = "",
@@ -219,7 +219,7 @@ private fun SearchMatrix() {
 
             Text(
                     text = "hasValue = true",
-                    color = BezierTheme.colorsV3.textNeutral,
+                    color = BezierTheme.colorsV3.textNeutralDefault,
             )
             Search(
                     value = "John Doe",
@@ -235,7 +235,7 @@ private fun SearchMatrix() {
 
             Text(
                     text = "cancelButton = true",
-                    color = BezierTheme.colorsV3.textNeutral,
+                    color = BezierTheme.colorsV3.textNeutralDefault,
             )
             Search(
                     value = "John Doe",

@@ -128,7 +128,7 @@ private fun FormFieldLabelArea(
             BezierText(
                     text = label,
                     typo = BezierTypo.LabelLarge,
-                    color = colors.textNeutral,
+                    color = colors.textNeutralDefault,
             )
             if (required) {
                 BezierText(
@@ -166,7 +166,7 @@ private fun FormFieldPreviewStackedControl() {
                     .height(36.dp)
                     .border(
                             width = 1.dp,
-                            color = BezierTheme.colorsV3.borderNeutral,
+                            color = BezierTheme.colorsV3.borderNeutralDefault,
                             shape = RoundedCornerShape(8.dp),
                     ),
     )
@@ -180,7 +180,7 @@ private fun FormFieldPreviewInlineControl() {
                     .height(36.dp)
                     .border(
                             width = 1.dp,
-                            color = BezierTheme.colorsV3.borderNeutral,
+                            color = BezierTheme.colorsV3.borderNeutralDefault,
                             shape = RoundedCornerShape(8.dp),
                     ),
     )
@@ -204,7 +204,7 @@ private fun FormFieldPreviewContent() {
     BezierTheme {
         Column(
                 modifier = Modifier
-                        .background(BezierTheme.colorsV3.surface)
+                        .background(BezierTheme.colorsV3.surfaceDefault)
                         .padding(24.dp)
                         .width(320.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),

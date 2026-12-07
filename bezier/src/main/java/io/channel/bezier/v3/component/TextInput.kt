@@ -83,7 +83,7 @@ fun TextInput(
 
     val fillColor = variant.fillColor(colors, enabled, readOnly, focused, hasError)
     val borderColor = variant.borderColor(colors, enabled, readOnly, focused, hasError)
-    val valueTextColor = if (readOnly) colors.textNeutralLight else colors.textNeutral
+    val valueTextColor = if (readOnly) colors.textNeutralLight else colors.textNeutralDefault
     val shape = RoundedCornerShape(size.cornerRadius)
 
     val textStyle = remember(valueTextColor) {
@@ -196,7 +196,7 @@ private fun SystemIcon(
                     ),
             imageVector = icon.imageVector,
             contentDescription = null,
-            tint = BezierTheme.colorsV3.iconNeutral,
+            tint = BezierTheme.colorsV3.iconNeutralDefault,
     )
 }
 
@@ -214,10 +214,10 @@ enum class TextInputVariant {
     ): Color = when (this) {
         Secondary -> colors.fillNeutralLight
         Primary -> when {
-            !enabled -> colors.fillGrey
+            !enabled -> colors.fillGreyDefault
             readOnly -> colors.fillGreyHeavy
             focused || hasError -> colors.fillGreyLight
-            else -> colors.fillGrey
+            else -> colors.fillGreyDefault
         }
     }
 
@@ -253,7 +253,7 @@ private fun TextInputMatrix() {
     BezierTheme {
         Column(
                 modifier = Modifier
-                        .background(BezierTheme.colorsV3.surface)
+                        .background(BezierTheme.colorsV3.surfaceDefault)
                         .padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
@@ -262,7 +262,7 @@ private fun TextInputMatrix() {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
                                 text = "$variant · $size",
-                                color = BezierTheme.colorsV3.textNeutral,
+                                color = BezierTheme.colorsV3.textNeutralDefault,
                         )
                         TextInput(
                                 value = "",

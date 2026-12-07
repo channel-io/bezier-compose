@@ -72,7 +72,7 @@ fun TextArea(
                     fontWeight = FontWeight.Normal,
                     color = state.valueTextColor(colors),
             ),
-            cursorBrush = SolidColor(colors.textNeutral),
+            cursorBrush = SolidColor(colors.textNeutralDefault),
             interactionSource = interactionSource,
             decorationBox = { innerTextField ->
                 Box(
@@ -109,7 +109,7 @@ private enum class TextAreaState {
     Disabled;
 
     fun background(colors: BezierSemanticColorV3): Color = when (this) {
-        Default, Disabled -> colors.fillGrey
+        Default, Disabled -> colors.fillGreyDefault
         Focused, Error -> colors.fillGreyLight
         ReadOnly -> colors.fillGreyHeavy
     }
@@ -122,7 +122,7 @@ private enum class TextAreaState {
 
     fun valueTextColor(colors: BezierSemanticColorV3): Color = when (this) {
         ReadOnly -> colors.textNeutralLight
-        Default, Focused, Error, Disabled -> colors.textNeutral
+        Default, Focused, Error, Disabled -> colors.textNeutralDefault
     }
 }
 
@@ -142,7 +142,7 @@ private fun TextAreaMatrixPreview() {
     BezierTheme {
         Column(
                 modifier = Modifier
-                        .background(BezierTheme.colorsV3.surface)
+                        .background(BezierTheme.colorsV3.surfaceDefault)
                         .padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {

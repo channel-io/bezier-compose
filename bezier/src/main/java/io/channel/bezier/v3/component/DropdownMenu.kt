@@ -319,7 +319,7 @@ enum class DropdownMenuItemVariant {
 
 @Composable
 private fun DropdownMenuItemVariant.textColor(): Color = when (this) {
-    DropdownMenuItemVariant.Neutral -> BezierTheme.colorsV3.textNeutral
+    DropdownMenuItemVariant.Neutral -> BezierTheme.colorsV3.textNeutralDefault
     DropdownMenuItemVariant.Destructive -> BezierTheme.colorsV3.textAccentRed
 }
 
@@ -477,7 +477,7 @@ private fun PreviewLeadingContent() {
             modifier = Modifier
                     .fillMaxSize()
                     .clip(CircleShape)
-                    .background(BezierTheme.colorsV3.fillNeutral),
+                    .background(BezierTheme.colorsV3.fillNeutralDefault),
     )
 }
 
@@ -497,7 +497,7 @@ private fun PreviewTrailingContent() {
             modifier = Modifier
                     .size(24.dp)
                     .clip(RoundedCornerShape(6.dp))
-                    .background(BezierTheme.colorsV3.fillNeutral),
+                    .background(BezierTheme.colorsV3.fillNeutralDefault),
     )
 }
 

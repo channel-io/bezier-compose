@@ -131,7 +131,7 @@ enum class SectionLabelColor {
 
 @Composable
 internal fun SectionLabelColor.textColor(): Color = when (this) {
-    SectionLabelColor.NeutralDark -> BezierTheme.colorsV3.textNeutral
+    SectionLabelColor.NeutralDark -> BezierTheme.colorsV3.textNeutralDefault
     SectionLabelColor.NeutralLight -> BezierTheme.colorsV3.textNeutralLighter
 }
 

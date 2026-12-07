@@ -254,8 +254,8 @@ internal fun buttonColorSpec(variant: ButtonVariant, semantic: ButtonSemantic): 
             )
 
             ButtonSemantic.Secondary -> ButtonColorSpec(
-                    background = colors.fillNeutral,
-                    textColor = colors.textNeutral,
+                    background = colors.fillNeutralDefault,
+                    textColor = colors.textNeutralDefault,
                     border = null,
             )
 
@@ -270,19 +270,19 @@ internal fun buttonColorSpec(variant: ButtonVariant, semantic: ButtonSemantic): 
             ButtonSemantic.Primary -> ButtonColorSpec(
                     background = null,
                     textColor = colors.textNeutralHeaviest,
-                    border = colors.borderNeutral,
+                    border = colors.borderNeutralDefault,
             )
 
             ButtonSemantic.Secondary -> ButtonColorSpec(
                     background = null,
                     textColor = colors.textNeutralLight,
-                    border = colors.borderNeutral,
+                    border = colors.borderNeutralDefault,
             )
 
             ButtonSemantic.Destructive -> ButtonColorSpec(
                     background = null,
                     textColor = colors.textAccentRed,
-                    border = colors.borderNeutral,
+                    border = colors.borderNeutralDefault,
             )
         }
 
@@ -325,7 +325,7 @@ private fun ButtonMatrix(size: ButtonSize, sizeLabel: String) {
     BezierTheme(isDark = isSystemInDarkTheme()) {
         Column(
                 modifier = Modifier
-                        .background(BezierTheme.colorsV3.surface)
+                        .background(BezierTheme.colorsV3.surfaceDefault)
                         .padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -339,7 +339,7 @@ private fun ButtonMatrix(size: ButtonSize, sizeLabel: String) {
                         BezierText(
                                 text = stateLabel,
                                 typo = BezierTypo.TextMedium,
-                                color = BezierTheme.colorsV3.textNeutral,
+                                color = BezierTheme.colorsV3.textNeutralDefault,
                         )
                     }
                 }
@@ -357,7 +357,7 @@ private fun ButtonMatrix(size: ButtonSize, sizeLabel: String) {
                                         text = sizeLabel,
                                         typo = BezierTypo.TextMedium,
                                         weight = BezierWeight.Bold,
-                                        color = BezierTheme.colorsV3.textNeutral,
+                                        color = BezierTheme.colorsV3.textNeutralDefault,
                                 )
                             }
                         }
@@ -369,7 +369,7 @@ private fun ButtonMatrix(size: ButtonSize, sizeLabel: String) {
                                 BezierText(
                                         text = variant.name.lowercase(),
                                         typo = BezierTypo.TextMedium,
-                                        color = BezierTheme.colorsV3.textNeutral,
+                                        color = BezierTheme.colorsV3.textNeutralDefault,
                                 )
                             }
                         }
@@ -380,7 +380,7 @@ private fun ButtonMatrix(size: ButtonSize, sizeLabel: String) {
                             BezierText(
                                     text = semantic.name.lowercase(),
                                     typo = BezierTypo.TextMedium,
-                                    color = BezierTheme.colorsV3.textNeutral,
+                                    color = BezierTheme.colorsV3.textNeutralDefault,
                             )
                         }
                         ButtonStateCell(cellWidth) {

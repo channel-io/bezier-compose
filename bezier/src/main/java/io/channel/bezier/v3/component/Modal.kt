@@ -115,7 +115,7 @@ private fun ModalPreviewContent() {
                                 .padding(vertical = 40.dp),
                         text = "customContent",
                         typo = BezierTypo.TextMedium,
-                        color = BezierTheme.colorsV3.textNeutral,
+                        color = BezierTheme.colorsV3.textNeutralDefault,
                 )
             }
         }

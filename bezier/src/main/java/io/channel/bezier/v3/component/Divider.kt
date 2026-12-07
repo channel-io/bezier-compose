@@ -33,7 +33,7 @@ fun Divider(
                 modifier = Modifier
                         .fillMaxWidth()
                         .height(DividerThickness)
-                        .background(BezierTheme.colorsV3.borderNeutral),
+                        .background(BezierTheme.colorsV3.borderNeutralDefault),
         )
     }
 }
@@ -46,7 +46,7 @@ private fun DividerMatrix() {
     BezierTheme {
         Column(
                 modifier = Modifier
-                        .background(BezierTheme.colorsV3.surface)
+                        .background(BezierTheme.colorsV3.surfaceDefault)
                         .padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {

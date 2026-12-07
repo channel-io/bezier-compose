@@ -269,7 +269,7 @@ private fun BannerLayout(
                             .padding(start = 6.dp, top = 5.dp, bottom = 5.dp)
                             .size(20.dp),
                     painter = leftIcon,
-                    tint = leftIconColor.takeOrElse { BezierTheme.colorsV3.iconNeutral },
+                    tint = leftIconColor.takeOrElse { BezierTheme.colorsV3.iconNeutralDefault },
                     contentDescription = null,
             )
         }
@@ -316,7 +316,7 @@ private fun BannerLayout(
                             )
                             .padding(5.dp),
                     painter = painterResource(id = R.drawable.icon_cancel_small),
-                    tint = BezierTheme.colorsV3.iconNeutral,
+                    tint = BezierTheme.colorsV3.iconNeutralDefault,
                     contentDescription = null,
             )
         } else if (onClick != null) {
@@ -325,7 +325,7 @@ private fun BannerLayout(
                             .size(30.dp)
                             .padding(5.dp),
                     painter = rightIcon ?: painterResource(id = R.drawable.icon_chevron_small_right),
-                    tint = BezierTheme.colorsV3.iconNeutral,
+                    tint = BezierTheme.colorsV3.iconNeutralDefault,
                     contentDescription = null,
             )
         }

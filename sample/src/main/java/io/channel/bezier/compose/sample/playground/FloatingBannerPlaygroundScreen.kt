@@ -66,7 +66,7 @@ fun FloatingBannerPlaygroundScreen(onBack: () -> Unit) {
                     Icon(
                             modifier = Modifier.size(iconSize),
                             imageVector = BezierIcons.Plus.imageVector,
-                            tint = BezierTheme.colorsV3.iconNeutral,
+                            tint = BezierTheme.colorsV3.iconNeutralDefault,
                             contentDescription = null,
                     )
                 }

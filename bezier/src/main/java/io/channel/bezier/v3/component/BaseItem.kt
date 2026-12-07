@@ -69,7 +69,7 @@ fun BaseItem(
                 BezierText(
                         text = label,
                         typo = BezierTypo.TextXLarge,
-                        color = BezierTheme.colorsV3.textNeutral,
+                        color = BezierTheme.colorsV3.textNeutralDefault,
                         overflow = TextOverflow.Ellipsis,
                         maxLines = 1,
                         modifier = Modifier.weight(1f, fill = false),
@@ -136,7 +136,7 @@ private fun BaseItemPreviewContent() {
     BezierTheme {
         Column(
                 modifier = Modifier
-                        .background(BezierTheme.colorsV3.surface)
+                        .background(BezierTheme.colorsV3.surfaceDefault)
                         .padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -177,7 +177,7 @@ private fun PreviewLeading() {
             modifier = Modifier
                     .fillMaxSize()
                     .clip(CircleShape)
-                    .background(BezierTheme.colorsV3.fillNeutral),
+                    .background(BezierTheme.colorsV3.fillNeutralDefault),
     )
 }
 
@@ -197,7 +197,7 @@ private fun PreviewTrailing() {
             modifier = Modifier
                     .size(24.dp)
                     .clip(RoundedCornerShape(6.dp))
-                    .background(BezierTheme.colorsV3.fillNeutral),
+                    .background(BezierTheme.colorsV3.fillNeutralDefault),
     )
 }
 

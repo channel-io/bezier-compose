@@ -193,14 +193,14 @@ internal fun badgeColorSpec(color: BadgeColor): BadgeColorSpec {
     return when (color) {
         BadgeColor.Default -> BadgeColorSpec(
                 background = colors.fillNeutralLight,
-                textColor = colors.textNeutral,
+                textColor = colors.textNeutralDefault,
                 iconColor = colors.textNeutralLight,
         )
 
         BadgeColor.MonochromeLight -> BadgeColorSpec(
                 background = colors.fillNeutralLight,
                 textColor = colors.textNeutralLighter,
-                iconColor = colors.iconNeutral,
+                iconColor = colors.iconNeutralDefault,
         )
 
         BadgeColor.MonochromeDark -> BadgeColorSpec(
@@ -285,7 +285,7 @@ private fun BadgeMatrix(size: BadgeSize, sizeLabel: String) {
     BezierTheme {
         Column(
                 modifier = Modifier
-                        .background(BezierTheme.colorsV3.surface)
+                        .background(BezierTheme.colorsV3.surfaceDefault)
                         .padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -296,7 +296,7 @@ private fun BadgeMatrix(size: BadgeSize, sizeLabel: String) {
                         BezierText(
                                 text = headerLabel,
                                 typo = BezierTypo.TextMedium,
-                                color = BezierTheme.colorsV3.textNeutral,
+                                color = BezierTheme.colorsV3.textNeutralDefault,
                         )
                     }
                 }
@@ -309,7 +309,7 @@ private fun BadgeMatrix(size: BadgeSize, sizeLabel: String) {
                                 text = if (idx == 0) "$sizeLabel — ${badgeColor.name}" else badgeColor.name,
                                 typo = BezierTypo.TextMedium,
                                 weight = if (idx == 0) BezierWeight.Bold else BezierWeight.Regular,
-                                color = BezierTheme.colorsV3.textNeutral,
+                                color = BezierTheme.colorsV3.textNeutralDefault,
                         )
                     }
                     Box(modifier = Modifier.width(cellWidth), contentAlignment = Alignment.CenterStart) {
