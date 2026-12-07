@@ -60,7 +60,7 @@ fun KeyValueItem(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         fontSize = 15.sp,
-                        color = BezierTheme.colorsV3.textNeutral,
+                        color = BezierTheme.colorsV3.textNeutralDefault,
                 )
             },
     )
@@ -93,7 +93,7 @@ fun KeyValueItem(
                             modifier = Modifier.size(20.dp),
                             imageVector = icon,
                             contentDescription = null,
-                            tint = BezierTheme.colorsV3.iconNeutral,
+                            tint = BezierTheme.colorsV3.iconNeutralDefault,
                     )
                 }
 
@@ -196,7 +196,7 @@ private class KeyValueItemIconBuilderImpl : KeyValueItemIconBuilder {
         iconInfoList += IconInfo(
                 icon = BezierIcons.ChevronSmallRight.imageVector,
                 size = 24,
-                tint = { BezierTheme.colorsV3.iconNeutral },
+                tint = { BezierTheme.colorsV3.iconNeutralDefault },
         )
     }
 }

@@ -94,7 +94,7 @@ private fun PlaygroundApp() {
         Box(
                 modifier = Modifier
                         .fillMaxSize()
-                        .background(BezierTheme.colorsV3.surface),
+                        .background(BezierTheme.colorsV3.surfaceDefault),
         ) {
             val backStack = remember { mutableStateListOf<Any>(ComponentListKey) }
             NavDisplay(

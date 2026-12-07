@@ -32,7 +32,7 @@ fun Card(
                     .background(BezierTheme.colorsV3.surfaceHigh)
                     .border(
                             width = CardBorderWidth,
-                            color = BezierTheme.colorsV3.borderNeutral,
+                            color = BezierTheme.colorsV3.borderNeutralDefault,
                             shape = shape,
                     )
                     .padding(horizontal = CardHorizontalPadding, vertical = CardVerticalPadding),
@@ -63,7 +63,7 @@ private fun CardPreviewContent() {
                 BezierText(
                         text = "Card content",
                         typo = BezierTypo.TextMedium,
-                        color = BezierTheme.colorsV3.textNeutral,
+                        color = BezierTheme.colorsV3.textNeutralDefault,
                 )
             }
         }

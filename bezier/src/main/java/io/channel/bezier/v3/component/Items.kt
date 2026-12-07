@@ -150,7 +150,7 @@ private fun ItemsPreviewContent() {
     BezierTheme {
         Column(
                 modifier = Modifier
-                        .background(BezierTheme.colorsV3.surface)
+                        .background(BezierTheme.colorsV3.surfaceDefault)
                         .padding(24.dp),
         ) {
             NavigationItem(

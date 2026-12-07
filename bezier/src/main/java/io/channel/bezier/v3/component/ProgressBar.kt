@@ -96,7 +96,7 @@ private fun ProgressBarMatrix() {
     BezierTheme {
         Column(
                 modifier = Modifier
-                        .background(BezierTheme.colorsV3.surface)
+                        .background(BezierTheme.colorsV3.surfaceDefault)
                         .padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
@@ -105,7 +105,7 @@ private fun ProgressBarMatrix() {
                     BezierText(
                             text = "progress = $progress",
                             typo = BezierTypo.TextMedium,
-                            color = BezierTheme.colorsV3.textNeutral,
+                            color = BezierTheme.colorsV3.textNeutralDefault,
                     )
                     ProgressBarVariant.values().forEach { variant ->
                         ProgressBarSize.values().forEach { size ->

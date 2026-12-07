@@ -20,7 +20,7 @@ import io.channel.bezier.BezierTheme
 fun Spinner(
         modifier: Modifier = Modifier,
         size: SpinnerSize = SpinnerSize.Size24,
-        color: Color = BezierTheme.colorsV3.iconNeutral,
+        color: Color = BezierTheme.colorsV3.iconNeutralDefault,
 ) {
     CircularProgressIndicator(
             modifier = modifier.size(size.length),
@@ -69,7 +69,7 @@ private fun SpinnerMatrix() {
     BezierTheme {
         Row(
                 modifier = Modifier
-                        .background(BezierTheme.colorsV3.surface)
+                        .background(BezierTheme.colorsV3.surfaceDefault)
                         .padding(24.dp),
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
                 verticalAlignment = Alignment.CenterVertically,

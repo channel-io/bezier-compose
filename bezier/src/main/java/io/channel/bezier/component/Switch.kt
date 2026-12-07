@@ -199,7 +199,7 @@ private fun Thumb(
                             shape = CircleShape,
                     )
                     .background(
-                            color = BezierTheme.colorsV3.fillAbsoluteWhite,
+                            color = BezierTheme.colorsV3.fillAbsoluteWhiteDefault,
                     ),
     )
 }

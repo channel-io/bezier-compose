@@ -147,7 +147,7 @@ private fun CollapsibleSectionLabel(
 @Composable
 private fun SectionLabelColor.chevronColor(): Color = when (this) {
     SectionLabelColor.NeutralDark -> BezierTheme.colorsV3.iconNeutralHeavier
-    SectionLabelColor.NeutralLight -> BezierTheme.colorsV3.iconNeutral
+    SectionLabelColor.NeutralLight -> BezierTheme.colorsV3.iconNeutralDefault
 }
 
 private val LabelMinHeight: Dp = 32.dp

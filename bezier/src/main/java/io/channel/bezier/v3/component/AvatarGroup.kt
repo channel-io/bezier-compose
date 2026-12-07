@@ -107,7 +107,7 @@ private fun EllipsisIcon(
                 modifier = Modifier
                         .size(avatarLength)
                         .clip(shape)
-                        .background(BezierTheme.colorsV3.dimAbsoluteBlack),
+                        .background(BezierTheme.colorsV3.dimAbsoluteBlackDefault),
                 contentAlignment = Alignment.Center,
         ) {
             Icon(

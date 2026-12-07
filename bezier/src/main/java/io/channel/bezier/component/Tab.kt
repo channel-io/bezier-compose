@@ -46,10 +46,10 @@ fun Tab(
                 modifier = Modifier
                         .fillMaxWidth()
                         .height(47.dp)
-                        .background(BezierTheme.colorsV3.surface)
+                        .background(BezierTheme.colorsV3.surfaceDefault)
                         .padding(horizontal = 12.dp),
                 selectedTabIndex = pagerState.currentPage,
-                backgroundColor = BezierTheme.colorsV3.surface,
+                backgroundColor = BezierTheme.colorsV3.surfaceDefault,
                 indicator = { tabPositions ->
                     TabRowDefaults.Indicator(
                             modifier = Modifier.tabIndicatorOffset(tabPositions[pagerState.currentPage]),
@@ -79,7 +79,7 @@ fun Tab(
                                     fontSize = 15.sp,
                                     textAlign = TextAlign.Center,
                                     color = if (pagerState.currentPage == index) {
-                                        BezierTheme.colorsV3.textNeutral
+                                        BezierTheme.colorsV3.textNeutralDefault
                                     } else {
                                         BezierTheme.colorsV3.textNeutralLighter
                                     },
@@ -96,7 +96,7 @@ fun Tab(
                 modifier = Modifier
                         .fillMaxWidth()
                         .height(1.dp)
-                        .background(BezierTheme.colorsV3.borderNeutral),
+                        .background(BezierTheme.colorsV3.borderNeutralDefault),
         )
     }
 }

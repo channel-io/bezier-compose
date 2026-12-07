@@ -112,7 +112,7 @@ private fun DummyLeading() {
             modifier = Modifier
                     .fillMaxSize()
                     .clip(CircleShape)
-                    .background(BezierTheme.colorsV3.fillNeutral),
+                    .background(BezierTheme.colorsV3.fillNeutralDefault),
     )
 }
 
@@ -132,6 +132,6 @@ private fun DummyTrailing() {
             modifier = Modifier
                     .size(24.dp)
                     .clip(RoundedCornerShape(6.dp))
-                    .background(BezierTheme.colorsV3.fillNeutral),
+                    .background(BezierTheme.colorsV3.fillNeutralDefault),
     )
 }

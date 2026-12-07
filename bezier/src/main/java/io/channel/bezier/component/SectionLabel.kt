@@ -57,7 +57,7 @@ fun SectionLabel(
                                 .padding(end = 8.dp)
                                 .size(20.dp),
                         painter = painter,
-                        tint = BezierTheme.colorsV3.iconNeutral,
+                        tint = BezierTheme.colorsV3.iconNeutralDefault,
                         contentDescription = null,
                 )
             }
@@ -82,7 +82,7 @@ fun SectionLabel(
         }
 
         if (rightContents != null) {
-            CompositionLocalProvider(LocalContentColor provides BezierTheme.colorsV3.iconNeutral) {
+            CompositionLocalProvider(LocalContentColor provides BezierTheme.colorsV3.iconNeutralDefault) {
                 Row(
                         modifier = Modifier
                                 .padding(vertical = 1.dp),
@@ -125,7 +125,7 @@ fun SectionLabelWithRightContentsPreview() {
                         .padding(end = 10.dp)
                         .size(20.dp),
                 painter = painterResource(R.drawable.icon_lock),
-                tint = BezierTheme.colorsV3.iconNeutral,
+                tint = BezierTheme.colorsV3.iconNeutralDefault,
                 contentDescription = null,
         )
 
@@ -134,7 +134,7 @@ fun SectionLabelWithRightContentsPreview() {
                         .padding(end = 10.dp)
                         .size(20.dp),
                 painter = painterResource(R.drawable.icon_hyphen_bold),
-                tint = BezierTheme.colorsV3.iconNeutral,
+                tint = BezierTheme.colorsV3.iconNeutralDefault,
                 contentDescription = null,
         )
 
@@ -143,7 +143,7 @@ fun SectionLabelWithRightContentsPreview() {
                         .padding(end = 5.dp)
                         .size(20.dp),
                 painter = painterResource(R.drawable.icon_cancel),
-                tint = BezierTheme.colorsV3.iconNeutral,
+                tint = BezierTheme.colorsV3.iconNeutralDefault,
                 contentDescription = null,
         )
     }
@@ -185,7 +185,7 @@ fun SectionLabelWithAllContentsPreview() {
                         .padding(5.dp)
                         .size(20.dp),
                 painter = painterResource(R.drawable.icon_lock),
-                tint = BezierTheme.colorsV3.iconNeutral,
+                tint = BezierTheme.colorsV3.iconNeutralDefault,
                 contentDescription = null,
         )
 
@@ -194,7 +194,7 @@ fun SectionLabelWithAllContentsPreview() {
                         .padding(5.dp)
                         .size(20.dp),
                 painter = painterResource(R.drawable.icon_hyphen_bold),
-                tint = BezierTheme.colorsV3.iconNeutral,
+                tint = BezierTheme.colorsV3.iconNeutralDefault,
                 contentDescription = null,
         )
 
@@ -203,7 +203,7 @@ fun SectionLabelWithAllContentsPreview() {
                         .padding(5.dp)
                         .size(20.dp),
                 painter = painterResource(R.drawable.icon_cancel),
-                tint = BezierTheme.colorsV3.iconNeutral,
+                tint = BezierTheme.colorsV3.iconNeutralDefault,
                 contentDescription = null,
         )
     }

@@ -46,7 +46,7 @@ fun Avatar(
 
     val borderModifier = if (showBorder) {
         Modifier.outsideBorder(
-                color = BezierTheme.colorsV3.surface,
+                color = BezierTheme.colorsV3.surfaceDefault,
                 borderWidth = layout.borderWidth,
                 shape = shape,
         )
@@ -142,7 +142,7 @@ private fun AvatarMatrix(
                         BezierText(
                                 text = size.name.removePrefix("Size"),
                                 typo = BezierTypo.TextMedium,
-                                color = BezierTheme.colorsV3.textNeutral,
+                                color = BezierTheme.colorsV3.textNeutralDefault,
                         )
                     }
                     Avatar(

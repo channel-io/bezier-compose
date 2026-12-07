@@ -115,7 +115,7 @@ private fun ConfirmModalContent(
         title: AnnotatedString,
         description: AnnotatedString?,
 ) {
-    val textColor = BezierTheme.colorsV3.textNeutral
+    val textColor = BezierTheme.colorsV3.textNeutralDefault
 
     Column(
             modifier = Modifier

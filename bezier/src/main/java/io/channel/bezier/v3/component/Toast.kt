@@ -44,7 +44,7 @@ fun Toast(
                         .widthIn(max = ToastMaxWidth)
                         .heightIn(min = ToastMinHeight)
                         .clip(RoundedCornerShape(ToastCornerRadius))
-                        .background(colors.surfaceGlass)
+                        .background(colors.surfaceGlassDefault)
                         .padding(horizontal = preset.horizontalPadding, vertical = ToastVerticalPadding),
                 horizontalArrangement = Arrangement.spacedBy(ToastIconTextGap),
                 verticalAlignment = Alignment.Top,
@@ -64,7 +64,7 @@ fun Toast(
                     text = text,
                     typo = BezierTypo.TextMedium,
                     weight = BezierWeight.Bold,
-                    color = colors.textNeutral,
+                    color = colors.textNeutralDefault,
                     overflow = TextOverflow.Ellipsis,
                     maxLines = ToastMaxLines,
             )
@@ -114,7 +114,7 @@ private fun ToastMatrix(isDark: Boolean) {
     BezierTheme {
         Column(
                 modifier = Modifier
-                        .background(BezierTheme.colorsV3.surface)
+                        .background(BezierTheme.colorsV3.surfaceDefault)
                         .padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {

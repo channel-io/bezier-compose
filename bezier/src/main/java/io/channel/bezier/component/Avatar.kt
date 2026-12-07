@@ -223,8 +223,8 @@ private fun AvatarMoreOverlayPreview() {
                         painter = painterResource(id = R.drawable.icon_more),
                         modifier = Modifier
                                 .fillMaxSize()
-                                .background(BezierTheme.colorsV3.dimAbsoluteBlack),
-                        tint = BezierTheme.colorsV3.fillAbsoluteWhite,
+                                .background(BezierTheme.colorsV3.dimAbsoluteBlackDefault),
+                        tint = BezierTheme.colorsV3.fillAbsoluteWhiteDefault,
                         contentDescription = null,
                 )
             },

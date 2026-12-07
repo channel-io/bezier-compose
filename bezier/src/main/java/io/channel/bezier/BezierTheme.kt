@@ -40,9 +40,9 @@ fun BezierTheme(
     }
 
     val contentColor = if (isDark) {
-        colorsV3.fillAbsoluteWhite
+        colorsV3.fillAbsoluteWhiteDefault
     } else {
-        colorsV3.fillAbsoluteBlack
+        colorsV3.fillAbsoluteBlackDefault
     }
 
     val rippleConfiguration = remember(isDark, contentColor) {

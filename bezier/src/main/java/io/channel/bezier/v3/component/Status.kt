@@ -74,8 +74,8 @@ enum class StatusType {
     @Composable
     internal fun innerColor(colors: BezierSemanticColorV3): Color = when (this) {
         Online -> colors.iconAccentGreen
-        Offline -> colors.iconNeutral
-        Lock -> colors.iconNeutral
+        Offline -> colors.iconNeutralDefault
+        Lock -> colors.iconNeutralDefault
         OnlineDnd -> colors.iconAccentGreen
         OfflineDnd -> colors.iconAccentYellow
     }
