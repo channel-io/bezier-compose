@@ -1,3 +1,4 @@
+import io.channel.bezier.gradle.GenerateBezierIconsTask
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -6,6 +7,11 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     `maven-publish`
+}
+
+val generateBezierIcons = tasks.register<GenerateBezierIconsTask>("generateBezierIcons") {
+    iconXmlFiles.from(fileTree("src/main/res/drawable") { include("icon_*.xml") })
+    outputDirectory.set(layout.buildDirectory.dir("generated/bezierIcons/kotlin"))
 }
 
 kotlin {
@@ -35,6 +41,7 @@ kotlin {
         androidMain {
             // MOB-8411..8414에서 점진적으로 이동할 기존 Android 구현입니다.
             kotlin.srcDir("src/main/java")
+            kotlin.srcDir(generateBezierIcons)
             dependencies {
                 implementation(libs.core.ktx)
                 implementation(libs.material)
@@ -64,6 +71,8 @@ androidComponents {
         variant.sources.res?.addStaticSourceDirectory("src/main/res")
     }
 }
+
+tasks.matching { it.name == "prepareKotlinIdeaImport" }.configureEach { dependsOn(generateBezierIcons) }
 
 composeCompiler {
     reportsDestination = layout.buildDirectory.dir("compose_compiler")
