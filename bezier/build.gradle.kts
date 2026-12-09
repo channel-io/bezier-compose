@@ -29,6 +29,8 @@ kotlin {
         commonMain.dependencies {
             api(libs.multiplatform.foundation)
             api(libs.multiplatform.ui)
+            // BezierText 와 테마가 material Text·LocalContentColor·ripple 을 그대로 씁니다.
+            api(libs.multiplatform.material)
         }
         commonTest.dependencies { implementation(kotlin("test")) }
         androidMain {

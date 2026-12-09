@@ -2,6 +2,7 @@ package io.channel.bezier.interaction
 
 import androidx.compose.ui.semantics.SemanticsPropertyKey
 import androidx.compose.ui.semantics.SemanticsPropertyReceiver
+import kotlin.concurrent.Volatile
 
 object BezierComponentInteraction {
 
