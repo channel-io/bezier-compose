@@ -33,6 +33,7 @@ navigation3-ui = { group = "androidx.navigation3", name = "navigation3-ui", vers
 
 multiplatform-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }
 multiplatform-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose-multiplatform" }
+multiplatform-material = { module = "org.jetbrains.compose.material:material", version.ref = "compose-multiplatform" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }

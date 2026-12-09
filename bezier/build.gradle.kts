@@ -29,6 +29,7 @@ kotlin {
         commonMain.dependencies {
             api(libs.multiplatform.foundation)
             api(libs.multiplatform.ui)
+            api(libs.multiplatform.material)
         }
         commonTest.dependencies { implementation(kotlin("test")) }
         androidMain {
