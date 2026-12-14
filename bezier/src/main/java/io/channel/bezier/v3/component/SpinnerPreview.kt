@@ -2,6 +2,7 @@ package io.channel.bezier.v3.component
 
 import android.content.res.Configuration.UI_MODE_NIGHT_YES
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -15,7 +16,7 @@ import io.channel.bezier.BezierTheme
 
 @Composable
 private fun SpinnerMatrix() {
-    BezierTheme {
+    BezierTheme(isDark = isSystemInDarkTheme()) {
         Row(
                 modifier = Modifier
                         .background(BezierTheme.colorsV3.surfaceDefault)
