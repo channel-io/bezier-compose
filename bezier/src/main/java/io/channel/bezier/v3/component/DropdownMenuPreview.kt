@@ -2,6 +2,7 @@ package io.channel.bezier.v3.component
 
 import android.content.res.Configuration.UI_MODE_NIGHT_YES
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.layout.Arrangement
@@ -30,7 +31,7 @@ private val PreviewOverlayMaxHeight: Dp = 400.dp
 
 @Composable
 private fun DropdownMenuPreviewContent() {
-    BezierTheme {
+    BezierTheme(isDark = isSystemInDarkTheme()) {
         Column(
                 modifier = Modifier
                         .fillMaxSize()

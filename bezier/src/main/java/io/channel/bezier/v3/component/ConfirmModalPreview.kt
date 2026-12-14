@@ -2,6 +2,7 @@ package io.channel.bezier.v3.component
 
 import android.content.res.Configuration.UI_MODE_NIGHT_YES
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -23,7 +24,7 @@ private fun ConfirmModalPreviewContent(
         cancelText: String? = "Cancel",
         altActionText: String? = null,
 ) {
-    BezierTheme {
+    BezierTheme(isDark = isSystemInDarkTheme()) {
         Column(
                 modifier = Modifier
                         .fillMaxWidth()
@@ -107,7 +108,7 @@ private fun ConfirmModalDarkPreview() = ConfirmModalPreviewContent(
 @Preview(showBackground = true)
 @Composable
 private fun ConfirmModalAnnotatedStringPreview() {
-    BezierTheme {
+    BezierTheme(isDark = isSystemInDarkTheme()) {
         ModalLayout {
             ConfirmModalContent(
                     title = buildAnnotatedString {

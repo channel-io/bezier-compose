@@ -2,6 +2,7 @@ package io.channel.bezier.v3.component
 
 import android.content.res.Configuration.UI_MODE_NIGHT_YES
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -15,7 +16,7 @@ import io.channel.bezier.typography.BezierTypo
 
 @Composable
 private fun ModalPreviewContent() {
-    BezierTheme {
+    BezierTheme(isDark = isSystemInDarkTheme()) {
         Column(
                 modifier = Modifier
                         .fillMaxWidth()
