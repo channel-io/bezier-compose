@@ -1,6 +1,5 @@
 package io.channel.bezier.v3.component
 
-import android.content.res.Configuration.UI_MODE_NIGHT_YES
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -8,11 +7,9 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -22,7 +19,6 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.Icon
-import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -35,7 +31,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import io.channel.bezier.BezierIcons
 import io.channel.bezier.BezierTheme
@@ -189,65 +184,3 @@ fun Search(
         }
     }
 }
-
-@Composable
-private fun SearchMatrix() {
-    BezierTheme {
-        Column(
-                modifier = Modifier
-                        .background(BezierTheme.colorsV3.surfaceDefault)
-                        .padding(24.dp),
-                verticalArrangement = Arrangement.spacedBy(20.dp),
-        ) {
-            Text(
-                    text = "hasValue = false",
-                    color = BezierTheme.colorsV3.textNeutralDefault,
-            )
-            Search(
-                    value = "",
-                    onValueChange = {},
-                    placeholder = "Search by name, email, phone",
-                    modifier = Modifier.fillMaxWidth(),
-            )
-            Search(
-                    value = "",
-                    onValueChange = {},
-                    placeholder = "Search by name, email, phone",
-                    enabled = false,
-                    modifier = Modifier.fillMaxWidth(),
-            )
-
-            Text(
-                    text = "hasValue = true",
-                    color = BezierTheme.colorsV3.textNeutralDefault,
-            )
-            Search(
-                    value = "John Doe",
-                    onValueChange = {},
-                    modifier = Modifier.fillMaxWidth(),
-            )
-            Search(
-                    value = "John Doe",
-                    onValueChange = {},
-                    enabled = false,
-                    modifier = Modifier.fillMaxWidth(),
-            )
-
-            Text(
-                    text = "cancelButton = true",
-                    color = BezierTheme.colorsV3.textNeutralDefault,
-            )
-            Search(
-                    value = "John Doe",
-                    onValueChange = {},
-                    cancelText = "Cancel",
-                    modifier = Modifier.fillMaxWidth(),
-            )
-        }
-    }
-}
-
-@Preview(showBackground = true, widthDp = 360)
-@Preview(showBackground = true, widthDp = 360, uiMode = UI_MODE_NIGHT_YES)
-@Composable
-private fun SearchMatrixPreview() = SearchMatrix()

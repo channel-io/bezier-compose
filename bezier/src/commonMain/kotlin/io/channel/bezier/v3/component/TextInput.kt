@@ -1,6 +1,5 @@
 package io.channel.bezier.v3.component
 
-import android.content.res.Configuration.UI_MODE_NIGHT_YES
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -8,10 +7,8 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -21,7 +18,6 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.Icon
-import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -38,7 +34,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.channel.bezier.BezierIcon
@@ -247,70 +242,3 @@ enum class TextInputSize(
     Small(height = 40.dp, verticalPadding = 5.dp, cornerRadius = 12.dp),
     Medium(height = 48.dp, verticalPadding = 7.dp, cornerRadius = 14.dp),
 }
-
-@Composable
-private fun TextInputMatrix() {
-    BezierTheme {
-        Column(
-                modifier = Modifier
-                        .background(BezierTheme.colorsV3.surfaceDefault)
-                        .padding(24.dp),
-                verticalArrangement = Arrangement.spacedBy(20.dp),
-        ) {
-            TextInputSize.values().forEach { size ->
-                TextInputVariant.values().forEach { variant ->
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(
-                                text = "$variant · $size",
-                                color = BezierTheme.colorsV3.textNeutralDefault,
-                        )
-                        TextInput(
-                                value = "",
-                                onValueChange = {},
-                                variant = variant,
-                                size = size,
-                                placeholder = "placeholder",
-                                modifier = Modifier.fillMaxWidth(),
-                        )
-                        TextInput(
-                                value = "hong@company.com",
-                                onValueChange = {},
-                                variant = variant,
-                                size = size,
-                                modifier = Modifier.fillMaxWidth(),
-                        )
-                        TextInput(
-                                value = "hong@company.com",
-                                onValueChange = {},
-                                variant = variant,
-                                size = size,
-                                hasError = true,
-                                modifier = Modifier.fillMaxWidth(),
-                        )
-                        TextInput(
-                                value = "hong@company.com",
-                                onValueChange = {},
-                                variant = variant,
-                                size = size,
-                                readOnly = true,
-                                modifier = Modifier.fillMaxWidth(),
-                        )
-                        TextInput(
-                                value = "hong@company.com",
-                                onValueChange = {},
-                                variant = variant,
-                                size = size,
-                                enabled = false,
-                                modifier = Modifier.fillMaxWidth(),
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Preview(showBackground = true, widthDp = 360)
-@Preview(showBackground = true, widthDp = 360, uiMode = UI_MODE_NIGHT_YES)
-@Composable
-private fun TextInputMatrixPreview() = TextInputMatrix()
