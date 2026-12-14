@@ -54,27 +54,36 @@ internal object BezierIconCodegen {
             appendLine("import androidx.compose.ui.unit.dp")
             appendLine("import io.channel.bezier.BezierIcon")
             appendLine("import io.channel.bezier.BezierIcons")
-            appendLine("import io.channel.bezier.compose.R")
+            appendLine("import io.channel.bezier.bezierIcon")
             appendLine()
             appendLine("val BezierIcons.$iconName: BezierIcon")
-            appendLine("    get() = object : BezierIcon {")
-            appendLine("        override val resourceId: Int = R.drawable.$resourceName")
-            appendLine("        override val imageVector: ImageVector")
-            appendLine("            get() = $cache ?: ImageVector.Builder(")
-            appendLine("                    name = \"$iconName\",")
-            appendLine("                    defaultWidth = 24.dp,")
-            appendLine("                    defaultHeight = 24.dp,")
-            appendLine("                    viewportWidth = 24f,")
-            appendLine("                    viewportHeight = 24f,")
-            appendLine("            ).apply {")
+            appendLine("    get() = bezierIcon(\"$resourceName\") {")
+            appendLine("        $cache ?: ImageVector.Builder(")
+            appendLine("                name = \"$iconName\",")
+            appendLine("                defaultWidth = 24.dp,")
+            appendLine("                defaultHeight = 24.dp,")
+            appendLine("                viewportWidth = 24f,")
+            appendLine("                viewportHeight = 24f,")
+            appendLine("        ).apply {")
             appendLine(builder)
-            appendLine("            }.build().also {")
-            appendLine("                $cache = it")
-            appendLine("            }")
+            appendLine("        }.build().also {")
+            appendLine("            $cache = it")
+            appendLine("        }")
             appendLine("    }")
             appendLine()
             appendLine("private var $cache: ImageVector? = null")
         }
+    }
+
+    fun resourceIdLookup(resourceNames: List<String>): String = buildString {
+        appendLine("package io.channel.bezier")
+        appendLine()
+        appendLine("import io.channel.bezier.compose.R")
+        appendLine()
+        appendLine("internal fun bezierIconResourceId(resourceName: String): Int = when (resourceName) {")
+        resourceNames.forEach { appendLine("    \"$it\" -> R.drawable.$it") }
+        appendLine("    else -> error(\"Unknown Bezier icon resource: \$resourceName\")")
+        appendLine("}")
     }
 
     private fun pathCode(xml: File, style: PathStyle, commands: List<String>): String {
@@ -90,11 +99,11 @@ internal object BezierIconCodegen {
         }
 
         return buildString {
-            appendLine("                path(")
-            arguments.forEach { appendLine("                        $it,") }
-            appendLine("                ) {")
-            commands.forEach { appendLine("                    $it") }
-            append("                }")
+            appendLine("            path(")
+            arguments.forEach { appendLine("                    $it,") }
+            appendLine("            ) {")
+            commands.forEach { appendLine("                $it") }
+            append("            }")
         }
     }
 

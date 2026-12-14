@@ -18,11 +18,14 @@ abstract class GenerateBezierIconsTask : DefaultTask() {
     abstract val iconXmlFiles: ConfigurableFileCollection
 
     @get:OutputDirectory
-    abstract val outputDirectory: DirectoryProperty
+    abstract val commonOutputDirectory: DirectoryProperty
+
+    @get:OutputDirectory
+    abstract val androidOutputDirectory: DirectoryProperty
 
     @TaskAction
     fun generate() {
-        val packageDirectory = outputDirectory.get().asFile.resolve("io/channel/bezier/icon")
+        val packageDirectory = commonOutputDirectory.get().asFile.resolve("io/channel/bezier/icon")
         packageDirectory.deleteRecursively()
         packageDirectory.mkdirs()
 
@@ -36,5 +39,11 @@ abstract class GenerateBezierIconsTask : DefaultTask() {
             packageDirectory.resolve("$iconName.kt")
                     .writeText(BezierIconCodegen.generate(xml, resourceName, iconName))
         }
+
+        val androidPackageDirectory = androidOutputDirectory.get().asFile.resolve("io/channel/bezier")
+        androidPackageDirectory.deleteRecursively()
+        androidPackageDirectory.mkdirs()
+        androidPackageDirectory.resolve("BezierIconResourceIds.kt")
+                .writeText(BezierIconCodegen.resourceIdLookup(iconNames.values.sorted()))
     }
 }
