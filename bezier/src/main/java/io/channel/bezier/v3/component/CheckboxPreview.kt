@@ -2,6 +2,7 @@ package io.channel.bezier.v3.component
 
 import android.content.res.Configuration.UI_MODE_NIGHT_YES
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,7 +22,7 @@ import io.channel.bezier.typography.BezierTypo
 @Preview(showBackground = true, widthDp = 640, uiMode = UI_MODE_NIGHT_YES)
 @Composable
 private fun CheckboxMatrixPreview() {
-    BezierTheme {
+    BezierTheme(isDark = isSystemInDarkTheme()) {
         Column(
                 modifier = Modifier
                         .background(BezierTheme.colorsV3.surfaceDefault)
