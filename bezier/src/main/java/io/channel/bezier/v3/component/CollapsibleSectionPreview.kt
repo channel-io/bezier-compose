@@ -2,6 +2,7 @@ package io.channel.bezier.v3.component
 
 import android.content.res.Configuration.UI_MODE_NIGHT_YES
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -25,7 +26,7 @@ import io.channel.bezier.icon.Plus
 
 @Composable
 private fun CollapsibleSectionPreviewContent() {
-    BezierTheme {
+    BezierTheme(isDark = isSystemInDarkTheme()) {
         var firstOpen by remember { mutableStateOf(true) }
         var secondOpen by remember { mutableStateOf(false) }
 
