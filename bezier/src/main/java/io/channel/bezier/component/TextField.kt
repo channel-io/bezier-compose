@@ -158,7 +158,7 @@ fun TextField(
                     .padding(horizontal = 10.dp, vertical = size.verticalPadding),
             enabled = enabled,
             readOnly = readOnly,
-            textStyle = textStyle.merge(TextStyle(color = textColor)),
+            textStyle = TextStyle(fontFamily = BezierTheme.fontFamily).merge(textStyle).merge(TextStyle(color = textColor)),
             keyboardOptions = keyboardOptions,
             keyboardActions = keyboardActions,
             singleLine = singleLine,
@@ -189,6 +189,7 @@ fun TextField(
                                         LocalTextStyle provides TextStyle(
                                                 color = BezierTheme.colorsV3.textNeutralLighter,
                                                 fontSize = 16.sp,
+                                                fontFamily = BezierTheme.fontFamily,
                                         ),
                                         content = placeholder,
                                 )
