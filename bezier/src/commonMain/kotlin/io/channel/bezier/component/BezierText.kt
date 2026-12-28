@@ -98,7 +98,7 @@ private fun resolveBezierTextStyle(
         lineHeight = typo.lineHeight,
         letterSpacing = letterSpacing.takeOrElse { typo.letterSpacing },
         fontWeight = resolvedWeight,
-        fontFamily = if (typo.isMonospace) FontFamily.Monospace else null,
+        fontFamily = if (typo.isMonospace) FontFamily.Monospace else BezierTheme.fontFamily,
         color = color,
         textAlign = textAlign ?: TextAlign.Unspecified,
         textDecoration = textDecoration,

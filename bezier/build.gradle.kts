@@ -77,6 +77,7 @@ kotlin {
                 implementation(libs.androidx.test.ext.junit)
                 implementation(libs.espresso.core)
                 implementation(libs.ui.test.junit4)
+                implementation(libs.ui.test.manifest)
             }
         }
     }
