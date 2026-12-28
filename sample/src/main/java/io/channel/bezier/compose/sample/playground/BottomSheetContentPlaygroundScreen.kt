@@ -73,7 +73,7 @@ fun BottomSheetContentPlaygroundScreen(onBack: () -> Unit) {
                         modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp))
-                                .background(BezierTheme.colorsV3.surface),
+                                .background(BezierTheme.colorsV3.surfaceDefault),
                 ) {
                     BottomSheetContent(
                             title = if (hasTitle) "Title" else null,
@@ -91,7 +91,7 @@ fun BottomSheetContentPlaygroundScreen(onBack: () -> Unit) {
                                     text = "content",
                                     typo = BezierTypo.TextMedium,
                                     modifier = Modifier.padding(16.dp),
-                                    color = BezierTheme.colorsV3.textNeutral,
+                                    color = BezierTheme.colorsV3.textNeutralDefault,
                             )
                         }
                     }

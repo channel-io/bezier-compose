@@ -28,7 +28,7 @@ fun IconActionListItem(
         modifier: Modifier = Modifier,
         size: ListItemContainerSize = ListItemContainerSize.M,
         description: String? = null,
-        titleColor: Color = BezierTheme.colorsV3.textNeutral,
+        titleColor: Color = BezierTheme.colorsV3.textNeutralDefault,
         icon: Painter? = null,
         iconColor: Color = BezierTheme.colorsV3.textNeutralLight,
         showNavigator: Boolean = true,

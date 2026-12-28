@@ -193,7 +193,7 @@ fun Checkbox(
                         .clip(RoundedCornerShape(type.borderRadius))
                         .border(
                                 width = state.borderWidth,
-                                color = BezierTheme.colorsV3.borderNeutral,
+                                color = BezierTheme.colorsV3.borderNeutralDefault,
                                 shape = RoundedCornerShape(type.borderRadius),
                         )
                         .background(color.backgroundColor(type, state))
@@ -223,7 +223,7 @@ fun Checkbox(
             Text(
                     text = text,
                     fontSize = 15.sp,
-                    color = BezierTheme.colorsV3.textNeutral,
+                    color = BezierTheme.colorsV3.textNeutralDefault,
             )
         }
     }

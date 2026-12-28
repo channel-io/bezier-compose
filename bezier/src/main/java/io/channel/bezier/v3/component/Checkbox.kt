@@ -63,7 +63,7 @@ fun Checkbox(
         BezierText(
                 text = label,
                 typo = BezierTypo.TextXLarge,
-                color = colors.textNeutral,
+                color = colors.textNeutralDefault,
         )
     }
 }
@@ -153,7 +153,7 @@ private fun CheckboxMatrixPreview() {
     BezierTheme {
         Column(
                 modifier = Modifier
-                        .background(BezierTheme.colorsV3.surface)
+                        .background(BezierTheme.colorsV3.surfaceDefault)
                         .padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -167,7 +167,7 @@ private fun CheckboxMatrixPreview() {
                         BezierText(
                                 text = stateLabel,
                                 typo = BezierTypo.TextMedium,
-                                color = BezierTheme.colorsV3.textNeutral,
+                                color = BezierTheme.colorsV3.textNeutralDefault,
                         )
                     }
                 }
@@ -182,7 +182,7 @@ private fun CheckboxMatrixPreview() {
                         BezierText(
                                 text = state.name,
                                 typo = BezierTypo.TextMedium,
-                                color = BezierTheme.colorsV3.textNeutral,
+                                color = BezierTheme.colorsV3.textNeutralDefault,
                         )
                     }
                     Box(modifier = Modifier.size(width = 160.dp, height = 40.dp)) {

@@ -131,7 +131,7 @@ fun FloatingBanner(
                 Icon(
                         modifier = Modifier.size(FloatingBannerIconLength),
                         imageVector = actionIcon.imageVector,
-                        tint = colors.iconNeutral,
+                        tint = colors.iconNeutralDefault,
                         contentDescription = null,
                 )
             }
@@ -166,7 +166,7 @@ private fun FloatingBannerMatrix() {
     BezierTheme {
         Column(
                 modifier = Modifier
-                        .background(BezierTheme.colorsV3.surface)
+                        .background(BezierTheme.colorsV3.surfaceDefault)
                         .padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
@@ -185,7 +185,7 @@ private fun FloatingBannerMatrix() {
                             Icon(
                                     modifier = Modifier.size(iconSize),
                                     imageVector = BezierIcons.Plus.imageVector,
-                                    tint = BezierTheme.colorsV3.iconNeutral,
+                                    tint = BezierTheme.colorsV3.iconNeutralDefault,
                                     contentDescription = null,
                             )
                         },

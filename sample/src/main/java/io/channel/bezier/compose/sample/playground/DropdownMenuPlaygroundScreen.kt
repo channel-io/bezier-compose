@@ -193,7 +193,7 @@ fun DropdownMenuPlaygroundScreen(onBack: () -> Unit) {
                                         modifier = Modifier
                                                 .fillMaxSize()
                                                 .clip(CircleShape)
-                                                .background(BezierTheme.colorsV3.fillNeutral),
+                                                .background(BezierTheme.colorsV3.fillNeutralDefault),
                                 )
                             },
                     )
@@ -256,7 +256,7 @@ private fun PlaygroundMenuRow(
         BezierText(
                 text = title,
                 typo = BezierTypo.TextMedium,
-                color = BezierTheme.colorsV3.textNeutral,
+                color = BezierTheme.colorsV3.textNeutralDefault,
         )
 
         menu(expanded) { expanded = it }

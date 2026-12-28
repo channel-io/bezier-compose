@@ -83,7 +83,7 @@ fun TextField(
         enabled: Boolean = true,
         normalAlphaRegardlessOfEnabledState: Boolean = false,
         readOnly: Boolean = false,
-        textColor: Color = BezierTheme.colorsV3.textNeutral,
+        textColor: Color = BezierTheme.colorsV3.textNeutralDefault,
         textStyle: TextStyle = TextStyle.Default,
         keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
         keyboardActions: KeyboardActions = KeyboardActions.Default,
@@ -226,7 +226,7 @@ fun TextField(
                                     BezierIcons.ViewOff.imageVector
                                 },
                                 contentDescription = null,
-                                tint = BezierTheme.colorsV3.iconNeutral,
+                                tint = BezierTheme.colorsV3.iconNeutralDefault,
                         )
                     }
 
@@ -250,7 +250,7 @@ fun TextField(
                                         ),
                                 imageVector = BezierIcons.CancelCircleFilled.imageVector,
                                 contentDescription = null,
-                                tint = BezierTheme.colorsV3.iconNeutral,
+                                tint = BezierTheme.colorsV3.iconNeutralDefault,
                         )
                     }
 
@@ -276,7 +276,7 @@ fun TextField(
         enabled: Boolean = true,
         normalAlphaRegardlessOfEnabledState: Boolean = false,
         readOnly: Boolean = false,
-        textColor: Color = BezierTheme.colorsV3.textNeutral,
+        textColor: Color = BezierTheme.colorsV3.textNeutralDefault,
         textStyle: TextStyle = TextStyle.Default,
         keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
         keyboardActions: KeyboardActions = KeyboardActions.Default,

@@ -298,13 +298,13 @@ enum class ButtonColor {
 
             ButtonType.Secondary -> {
                 when (this) {
-                    Blue -> BezierTheme.colorsV3.fillAccentBlue
-                    Red -> BezierTheme.colorsV3.fillAccentRed
-                    Cobalt -> BezierTheme.colorsV3.fillAccentCobalt
-                    Green -> BezierTheme.colorsV3.fillAccentGreen
+                    Blue -> BezierTheme.colorsV3.fillAccentBlueDefault
+                    Red -> BezierTheme.colorsV3.fillAccentRedDefault
+                    Cobalt -> BezierTheme.colorsV3.fillAccentCobaltDefault
+                    Green -> BezierTheme.colorsV3.fillAccentGreenDefault
                     MonochromeLight, MonochromeDark -> BezierTheme.colorsV3.fillNeutralLight
                     AbsoluteWhite -> BezierTheme.colorsV3.fillAbsoluteWhiteTransparent
-                    Orange -> BezierTheme.colorsV3.fillAccentOrange
+                    Orange -> BezierTheme.colorsV3.fillAccentOrangeDefault
                 }
             }
 
@@ -329,7 +329,7 @@ enum class ButtonColor {
                     Cobalt -> BezierTheme.colorsV3.textAccentCobalt
                     Green -> BezierTheme.colorsV3.textAccentGreen
                     MonochromeLight -> BezierTheme.colorsV3.textNeutralLight
-                    MonochromeDark -> BezierTheme.colorsV3.textNeutral
+                    MonochromeDark -> BezierTheme.colorsV3.textNeutralDefault
                     AbsoluteWhite -> BezierTheme.colorsV3.textAbsoluteWhite
                     Orange -> BezierTheme.colorsV3.textAccentOrange
                 }
@@ -354,7 +354,7 @@ enum class ButtonColor {
                     Red -> BezierTheme.colorsV3.iconAccentRed
                     Cobalt -> BezierTheme.colorsV3.iconAccentCobalt
                     Green -> BezierTheme.colorsV3.iconAccentGreen
-                    MonochromeLight -> BezierTheme.colorsV3.iconNeutral
+                    MonochromeLight -> BezierTheme.colorsV3.iconNeutralDefault
                     MonochromeDark -> BezierTheme.colorsV3.iconNeutralHeavy
                     AbsoluteWhite -> BezierTheme.colorsV3.iconAbsoluteWhite
                     Orange -> BezierTheme.colorsV3.iconAccentOrange

@@ -58,7 +58,7 @@ fun OutlineItem(
                         .alpha(toggle.iconAlpha),
                 painter = painterResource(id = icon),
                 contentDescription = null,
-                tint = BezierTheme.colorsV3.iconNeutral,
+                tint = BezierTheme.colorsV3.iconNeutralDefault,
         )
 
         content()

@@ -91,7 +91,7 @@ private fun ChannelDialogLayout(
                         LocalTextStyle provides TextStyle(
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = BezierTheme.colorsV3.textNeutral,
+                                color = BezierTheme.colorsV3.textNeutralDefault,
                                 textAlign = TextAlign.Center,
                         ),
                 ) {
@@ -105,7 +105,7 @@ private fun ChannelDialogLayout(
                 CompositionLocalProvider(
                         LocalTextStyle provides TextStyle(
                                 fontSize = 14.sp,
-                                color = BezierTheme.colorsV3.textNeutral,
+                                color = BezierTheme.colorsV3.textNeutralDefault,
                                 textAlign = TextAlign.Center,
                         ),
                 ) {

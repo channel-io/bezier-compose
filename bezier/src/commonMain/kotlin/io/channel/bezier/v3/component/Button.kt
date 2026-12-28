@@ -1,0 +1,300 @@
+package io.channel.bezier.v3.component
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.Icon
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import io.channel.bezier.BezierIcon
+import io.channel.bezier.BezierTheme
+import io.channel.bezier.component.BezierText
+import io.channel.bezier.dimension.BezierLetterSpacing
+import io.channel.bezier.interaction.BezierComponentInteraction
+import io.channel.bezier.typography.BezierTypo
+import io.channel.bezier.typography.BezierWeight
+
+@Composable
+fun Button(
+        text: String,
+        onClick: () -> Unit,
+        modifier: Modifier = Modifier,
+        size: ButtonSize = ButtonSize.Medium,
+        variant: ButtonVariant = ButtonVariant.Filled,
+        semantic: ButtonSemantic = ButtonSemantic.Primary,
+        isLoading: Boolean = false,
+        enabled: Boolean = true,
+        leadingContent: BezierIcon? = null,
+        trailingContent: BezierIcon? = null,
+        interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
+) {
+
+    val spec = size.spec
+    val colorSpec = buttonColorSpec(variant, semantic)
+    val isPressed by interactionSource.collectIsPressedAsState()
+    val showOverlay = isPressed && variant != ButtonVariant.Filled
+    val containerAlpha = if (enabled) 1f else 0.4f
+    val backgroundColor = colorSpec.background?.let { background ->
+        if (isLoading) background.copy(alpha = background.alpha * 0.4f) else background
+    }
+
+    Box(
+            modifier = modifier
+                    .height(spec.height)
+                    .defaultMinSize(minWidth = spec.minWidth)
+                    .graphicsLayer(alpha = containerAlpha)
+                    .clip(CircleShape)
+                    .then(
+                            if (backgroundColor != null) Modifier.background(backgroundColor)
+                            else Modifier,
+                    )
+                    .then(
+                            if (showOverlay) Modifier.background(Color.Black.copy(alpha = 0.05f))
+                            else Modifier,
+                    )
+                    .then(
+                            if (colorSpec.border != null) Modifier.border(width = 1.dp, color = colorSpec.border, shape = CircleShape)
+                            else Modifier,
+                    )
+                    .clickable(
+                            interactionSource = interactionSource,
+                            indication = null,
+                            enabled = enabled && !isLoading,
+                            onClick = {
+                                BezierComponentInteraction.notify("Button", "V3", text)
+                                onClick()
+                            },
+                    )
+                    .padding(horizontal = spec.horizontalPadding),
+            contentAlignment = Alignment.Center,
+    ) {
+        Row(
+                modifier = Modifier.alpha(if (isLoading) 0f else 1f),
+                horizontalArrangement = Arrangement.spacedBy(spec.gap),
+                verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (leadingContent != null) {
+                Icon(
+                        modifier = Modifier.size(ButtonIconLength),
+                        imageVector = leadingContent.imageVector,
+                        tint = colorSpec.textColor,
+                        contentDescription = null,
+                )
+            }
+            Box(
+                    modifier = Modifier.padding(horizontal = spec.textInnerHorizontalPadding),
+            ) {
+                BezierText(
+                        text = text,
+                        typo = size.typo,
+                        weight = size.weight,
+                        color = colorSpec.textColor,
+                        letterSpacing = BezierLetterSpacing.Normal,
+                )
+            }
+            if (trailingContent != null) {
+                Icon(
+                        modifier = Modifier.size(ButtonIconLength),
+                        imageVector = trailingContent.imageVector,
+                        tint = colorSpec.textColor,
+                        contentDescription = null,
+                )
+            }
+        }
+        if (isLoading) {
+            Spinner(
+                    size = size.spinnerSize,
+                    color = colorSpec.textColor,
+            )
+        }
+    }
+}
+
+private val ButtonIconLength: Dp = 16.dp
+
+enum class ButtonSize {
+    Xsmall,
+    Small,
+    Medium,
+    Large,
+    Xlarge;
+
+    internal val spec: ButtonLayoutSpec
+        get() = when (this) {
+            Xsmall -> ButtonLayoutSpec(
+                    height = 24.dp,
+                    minWidth = 20.dp,
+                    horizontalPadding = 4.dp,
+                    gap = 0.dp,
+                    textInnerHorizontalPadding = 3.dp,
+            )
+
+            Small -> ButtonLayoutSpec(
+                    height = 30.dp,
+                    minWidth = 24.dp,
+                    horizontalPadding = 6.dp,
+                    gap = 0.dp,
+                    textInnerHorizontalPadding = 3.dp,
+            )
+
+            Medium -> ButtonLayoutSpec(
+                    height = 40.dp,
+                    minWidth = 36.dp,
+                    horizontalPadding = 10.dp,
+                    gap = 2.dp,
+                    textInnerHorizontalPadding = 4.dp,
+            )
+
+            Large -> ButtonLayoutSpec(
+                    height = 44.dp,
+                    minWidth = 44.dp,
+                    horizontalPadding = 12.dp,
+                    gap = 2.dp,
+                    textInnerHorizontalPadding = 4.dp,
+            )
+
+            Xlarge -> ButtonLayoutSpec(
+                    height = 54.dp,
+                    minWidth = 54.dp,
+                    horizontalPadding = 20.dp,
+                    gap = 2.dp,
+                    textInnerHorizontalPadding = 4.dp,
+            )
+        }
+
+    internal val typo: BezierTypo
+        get() = when (this) {
+            Xsmall -> BezierTypo.LabelSmall
+            Small -> BezierTypo.LabelMedium
+            Medium -> BezierTypo.LabelLarge
+            Large -> BezierTypo.TextXLarge
+            Xlarge -> BezierTypo.TextXLarge
+        }
+
+    internal val weight: BezierWeight
+        get() = when (this) {
+            Xsmall, Small, Medium -> BezierWeight.Bold
+            Large, Xlarge -> BezierWeight.Medium
+        }
+
+    internal val spinnerSize: SpinnerSize
+        get() = when (this) {
+            Xsmall -> SpinnerSize.Size12
+            Small -> SpinnerSize.Size12
+            Medium -> SpinnerSize.Size12
+            Large -> SpinnerSize.Size16
+            Xlarge -> SpinnerSize.Size20
+        }
+}
+
+enum class ButtonVariant {
+    Filled,
+    Outlined,
+    Ghost,
+}
+
+enum class ButtonSemantic {
+    Primary,
+    Secondary,
+    Destructive,
+}
+
+internal data class ButtonLayoutSpec(
+        val height: Dp,
+        val minWidth: Dp,
+        val horizontalPadding: Dp,
+        val gap: Dp,
+        val textInnerHorizontalPadding: Dp,
+)
+
+internal data class ButtonColorSpec(
+        val background: Color?,
+        val textColor: Color,
+        val border: Color?,
+)
+
+@Composable
+internal fun buttonColorSpec(variant: ButtonVariant, semantic: ButtonSemantic): ButtonColorSpec {
+    val colors = BezierTheme.colorsV3
+    return when (variant) {
+        ButtonVariant.Filled -> when (semantic) {
+            ButtonSemantic.Primary -> ButtonColorSpec(
+                    background = colors.fillNeutralHeaviest,
+                    textColor = colors.textInverse,
+                    border = null,
+            )
+
+            ButtonSemantic.Secondary -> ButtonColorSpec(
+                    background = colors.fillNeutralDefault,
+                    textColor = colors.textNeutralDefault,
+                    border = null,
+            )
+
+            ButtonSemantic.Destructive -> ButtonColorSpec(
+                    background = colors.fillAccentRedHeavier,
+                    textColor = colors.textAbsoluteWhite,
+                    border = null,
+            )
+        }
+
+        ButtonVariant.Outlined -> when (semantic) {
+            ButtonSemantic.Primary -> ButtonColorSpec(
+                    background = null,
+                    textColor = colors.textNeutralHeaviest,
+                    border = colors.borderNeutralDefault,
+            )
+
+            ButtonSemantic.Secondary -> ButtonColorSpec(
+                    background = null,
+                    textColor = colors.textNeutralLight,
+                    border = colors.borderNeutralDefault,
+            )
+
+            ButtonSemantic.Destructive -> ButtonColorSpec(
+                    background = null,
+                    textColor = colors.textAccentRed,
+                    border = colors.borderNeutralDefault,
+            )
+        }
+
+        ButtonVariant.Ghost -> when (semantic) {
+            ButtonSemantic.Primary -> ButtonColorSpec(
+                    background = null,
+                    textColor = colors.textNeutralLight,
+                    border = null,
+            )
+
+            ButtonSemantic.Secondary -> ButtonColorSpec(
+                    background = null,
+                    textColor = colors.textNeutralLighter,
+                    border = null,
+            )
+
+            ButtonSemantic.Destructive -> ButtonColorSpec(
+                    background = null,
+                    textColor = colors.textAccentRed,
+                    border = null,
+            )
+        }
+    }
+}

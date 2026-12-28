@@ -152,7 +152,7 @@ enum class ProgressBarColor(
         @ReadOnlyComposable
         get() = when (this) {
             Green -> BezierTheme.colorsV3.fillNeutralLight
-            GreenAlt -> BezierTheme.colorsV3.fillAbsoluteWhite
+            GreenAlt -> BezierTheme.colorsV3.fillAbsoluteWhiteDefault
             Grey -> BezierTheme.colorsV3.fillNeutralLight
         }
 

@@ -95,7 +95,7 @@ fun ModalPlaygroundScreen(onBack: () -> Unit) {
                             .padding(vertical = 20.dp),
                     text = if (longContent) LongContent else ShortContent,
                     typo = BezierTypo.TextMedium,
-                    color = BezierTheme.colorsV3.textNeutral,
+                    color = BezierTheme.colorsV3.textNeutralDefault,
             )
 
             Button(

@@ -58,7 +58,7 @@ fun Tag(
         Box(
                 modifier = Modifier.padding(horizontal = TagTextInnerHorizontalPadding),
         ) {
-            TagLabel(text = label, size = size, color = colors.textNeutral)
+            TagLabel(text = label, size = size, color = colors.textNeutralDefault)
         }
         if (onDelete != null) {
             Box(
@@ -185,7 +185,7 @@ private fun TagMatrix(onDelete: Boolean) {
     BezierTheme {
         Column(
                 modifier = Modifier
-                        .background(BezierTheme.colorsV3.surface)
+                        .background(BezierTheme.colorsV3.surfaceDefault)
                         .padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -201,7 +201,7 @@ private fun TagMatrix(onDelete: Boolean) {
                         BezierText(
                                 text = size.name.lowercase(),
                                 typo = BezierTypo.TextMedium,
-                                color = BezierTheme.colorsV3.textNeutral,
+                                color = BezierTheme.colorsV3.textNeutralDefault,
                         )
                     }
                     TagColor.entries.forEach { color ->

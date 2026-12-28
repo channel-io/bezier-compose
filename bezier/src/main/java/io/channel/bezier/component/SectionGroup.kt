@@ -149,7 +149,7 @@ private fun SectionGroupDivider(modifier: Modifier = Modifier) {
             modifier = modifier
                     .fillMaxWidth()
                     .height(1.dp)
-                    .background(BezierTheme.colorsV3.borderNeutral),
+                    .background(BezierTheme.colorsV3.borderNeutralDefault),
     )
 }
 
@@ -178,12 +178,12 @@ private fun CardSectionGroupPreview() {
                     modifier = Modifier.padding(2.dp),
                     painter = painterResource(id = R.drawable.icon_person),
                     contentDescription = null,
-                    tint = BezierTheme.colorsV3.iconNeutral,
+                    tint = BezierTheme.colorsV3.iconNeutralDefault,
             )
             Spacer(modifier = Modifier.width(12.dp))
             Text(
                     text = "닝겐",
-                    color = BezierTheme.colorsV3.textNeutral,
+                    color = BezierTheme.colorsV3.textNeutralDefault,
                     fontSize = 16.sp,
             )
         }
@@ -198,12 +198,12 @@ private fun CardSectionGroupPreview() {
                     modifier = Modifier.padding(2.dp),
                     painter = painterResource(id = R.drawable.icon_lock),
                     contentDescription = null,
-                    tint = BezierTheme.colorsV3.iconNeutral,
+                    tint = BezierTheme.colorsV3.iconNeutralDefault,
             )
             Spacer(modifier = Modifier.width(12.dp))
             Text(
                     text = "나의 마음을 언!록!",
-                    color = BezierTheme.colorsV3.textNeutral,
+                    color = BezierTheme.colorsV3.textNeutralDefault,
                     fontSize = 16.sp,
             )
         }
@@ -229,7 +229,7 @@ private fun SolidSectionGroupPreview() {
         ) {
             Text(
                     text = "닝겐1",
-                    color = BezierTheme.colorsV3.textNeutral,
+                    color = BezierTheme.colorsV3.textNeutralDefault,
                     fontSize = 16.sp,
             )
         }
@@ -242,7 +242,7 @@ private fun SolidSectionGroupPreview() {
         ) {
             Text(
                     text = "닝겐2",
-                    color = BezierTheme.colorsV3.textNeutral,
+                    color = BezierTheme.colorsV3.textNeutralDefault,
                     fontSize = 16.sp,
             )
         }

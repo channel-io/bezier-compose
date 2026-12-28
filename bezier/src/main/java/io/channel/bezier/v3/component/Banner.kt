@@ -176,35 +176,35 @@ internal fun bannerColorSpec(color: BannerColor): BannerColorSpec {
         BannerColor.Default -> BannerColorSpec(
                 background = colors.fillNeutralLighter,
                 textColor = colors.textNeutralLight,
-                iconColor = colors.iconNeutral,
+                iconColor = colors.iconNeutralDefault,
         )
 
         BannerColor.Blue -> BannerColorSpec(
-                background = colors.fillAccentBlue,
+                background = colors.fillAccentBlueDefault,
                 textColor = colors.textAccentBlue,
                 iconColor = colors.iconAccentBlue,
         )
 
         BannerColor.Cobalt -> BannerColorSpec(
-                background = colors.fillAccentCobalt,
+                background = colors.fillAccentCobaltDefault,
                 textColor = colors.textAccentCobalt,
                 iconColor = colors.iconAccentCobalt,
         )
 
         BannerColor.Green -> BannerColorSpec(
-                background = colors.fillAccentGreen,
+                background = colors.fillAccentGreenDefault,
                 textColor = colors.textAccentGreen,
                 iconColor = colors.iconAccentGreen,
         )
 
         BannerColor.Orange -> BannerColorSpec(
-                background = colors.fillAccentOrange,
+                background = colors.fillAccentOrangeDefault,
                 textColor = colors.textAccentOrange,
                 iconColor = colors.iconAccentOrange,
         )
 
         BannerColor.Red -> BannerColorSpec(
-                background = colors.fillAccentRed,
+                background = colors.fillAccentRedDefault,
                 textColor = colors.textAccentRed,
                 iconColor = colors.iconAccentRed,
         )
@@ -216,7 +216,7 @@ private fun BannerMatrix() {
     BezierTheme {
         Column(
                 modifier = Modifier
-                        .background(BezierTheme.colorsV3.surface)
+                        .background(BezierTheme.colorsV3.surfaceDefault)
                         .padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -264,7 +264,7 @@ private fun BannerVariantMatrix() {
     BezierTheme {
         Column(
                 modifier = Modifier
-                        .background(BezierTheme.colorsV3.surface)
+                        .background(BezierTheme.colorsV3.surfaceDefault)
                         .padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {

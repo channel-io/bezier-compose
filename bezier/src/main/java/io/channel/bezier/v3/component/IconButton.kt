@@ -167,7 +167,7 @@ internal fun iconButtonColorSpec(variant: IconButtonVariant, semantic: IconButto
 
             IconButtonSemantic.Secondary -> IconButtonColorSpec(
                     background = null,
-                    iconColor = colors.iconNeutral,
+                    iconColor = colors.iconNeutralDefault,
                     border = null,
             )
 
@@ -186,7 +186,7 @@ internal fun iconButtonColorSpec(variant: IconButtonVariant, semantic: IconButto
             )
 
             IconButtonSemantic.Secondary -> IconButtonColorSpec(
-                    background = colors.fillNeutral,
+                    background = colors.fillNeutralDefault,
                     iconColor = colors.iconNeutralHeavy,
                     border = null,
             )
@@ -202,19 +202,19 @@ internal fun iconButtonColorSpec(variant: IconButtonVariant, semantic: IconButto
             IconButtonSemantic.Primary -> IconButtonColorSpec(
                     background = null,
                     iconColor = colors.iconNeutralHeavier,
-                    border = colors.borderNeutral,
+                    border = colors.borderNeutralDefault,
             )
 
             IconButtonSemantic.Secondary -> IconButtonColorSpec(
                     background = null,
-                    iconColor = colors.iconNeutral,
-                    border = colors.borderNeutral,
+                    iconColor = colors.iconNeutralDefault,
+                    border = colors.borderNeutralDefault,
             )
 
             IconButtonSemantic.Destructive -> IconButtonColorSpec(
                     background = null,
                     iconColor = colors.textAccentRed,
-                    border = colors.borderNeutral,
+                    border = colors.borderNeutralDefault,
             )
         }
     }
@@ -237,7 +237,7 @@ private fun IconButtonMatrix(size: IconButtonSize, sizeLabel: String) {
     BezierTheme {
         Column(
                 modifier = Modifier
-                        .background(BezierTheme.colorsV3.surface)
+                        .background(BezierTheme.colorsV3.surfaceDefault)
                         .padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -251,7 +251,7 @@ private fun IconButtonMatrix(size: IconButtonSize, sizeLabel: String) {
                         BezierText(
                                 text = stateLabel,
                                 typo = BezierTypo.TextMedium,
-                                color = BezierTheme.colorsV3.textNeutral,
+                                color = BezierTheme.colorsV3.textNeutralDefault,
                         )
                     }
                 }
@@ -268,7 +268,7 @@ private fun IconButtonMatrix(size: IconButtonSize, sizeLabel: String) {
                                 BezierText(
                                         text = sizeLabel,
                                         typo = BezierTypo.TextMedium,
-                                        color = BezierTheme.colorsV3.textNeutral,
+                                        color = BezierTheme.colorsV3.textNeutralDefault,
                                 )
                             }
                         }
@@ -280,7 +280,7 @@ private fun IconButtonMatrix(size: IconButtonSize, sizeLabel: String) {
                                 BezierText(
                                         text = variant.name.lowercase(),
                                         typo = BezierTypo.TextMedium,
-                                        color = BezierTheme.colorsV3.textNeutral,
+                                        color = BezierTheme.colorsV3.textNeutralDefault,
                                 )
                             }
                         }
@@ -291,7 +291,7 @@ private fun IconButtonMatrix(size: IconButtonSize, sizeLabel: String) {
                             BezierText(
                                     text = semantic.name.lowercase(),
                                     typo = BezierTypo.TextMedium,
-                                    color = BezierTheme.colorsV3.textNeutral,
+                                    color = BezierTheme.colorsV3.textNeutralDefault,
                             )
                         }
                         IconButtonCell(cellWidth) {

@@ -181,7 +181,7 @@ private fun SwitchMatrix() {
     BezierTheme {
         Column(
                 modifier = Modifier
-                        .background(BezierTheme.colorsV3.surface)
+                        .background(BezierTheme.colorsV3.surfaceDefault)
                         .padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
@@ -195,7 +195,7 @@ private fun SwitchMatrix() {
                         BezierText(
                                 text = stateLabel,
                                 typo = BezierTypo.TextMedium,
-                                color = BezierTheme.colorsV3.textNeutral,
+                                color = BezierTheme.colorsV3.textNeutralDefault,
                         )
                     }
                 }
@@ -210,7 +210,7 @@ private fun SwitchMatrix() {
                         BezierText(
                                 text = if (checked) "on" else "off",
                                 typo = BezierTypo.TextMedium,
-                                color = BezierTheme.colorsV3.textNeutral,
+                                color = BezierTheme.colorsV3.textNeutralDefault,
                         )
                     }
                     SwitchCell(cellWidth) {
