@@ -74,13 +74,15 @@ fun Search(
     val fillColor = if (active) colors.fillGreyLight else colors.fillGreyDefault
     val borderColor = if (active) colors.stateActive else colors.stateDefault
 
-    val textStyle = remember(colors.textNeutralDefault) {
+    val fontFamily = BezierTheme.fontFamily
+    val textStyle = remember(colors.textNeutralDefault, fontFamily) {
         TextStyle(
                 color = colors.textNeutralDefault,
                 fontSize = BezierTypo.TextXLarge.fontSize,
                 lineHeight = BezierTypo.TextXLarge.lineHeight,
                 letterSpacing = BezierTypo.TextXLarge.letterSpacing,
                 fontWeight = FontWeight.Normal,
+                fontFamily = fontFamily,
         )
     }
 

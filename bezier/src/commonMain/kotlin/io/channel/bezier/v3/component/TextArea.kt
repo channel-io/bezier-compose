@@ -65,6 +65,7 @@ fun TextArea(
                     lineHeight = BezierTypo.TextXLarge.lineHeight,
                     letterSpacing = BezierTypo.TextXLarge.letterSpacing,
                     fontWeight = FontWeight.Normal,
+                    fontFamily = BezierTheme.fontFamily,
                     color = state.valueTextColor(colors),
             ),
             cursorBrush = SolidColor(colors.textNeutralDefault),

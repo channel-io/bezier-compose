@@ -81,13 +81,15 @@ fun TextInput(
     val valueTextColor = if (readOnly) colors.textNeutralLight else colors.textNeutralDefault
     val shape = RoundedCornerShape(size.cornerRadius)
 
-    val textStyle = remember(valueTextColor) {
+    val fontFamily = BezierTheme.fontFamily
+    val textStyle = remember(valueTextColor, fontFamily) {
         TextStyle(
                 color = valueTextColor,
                 fontSize = BezierTypo.TextXLarge.fontSize,
                 lineHeight = BezierTypo.TextXLarge.lineHeight,
                 letterSpacing = BezierTypo.TextXLarge.letterSpacing,
                 fontWeight = FontWeight.Normal,
+                fontFamily = fontFamily,
         )
     }
 

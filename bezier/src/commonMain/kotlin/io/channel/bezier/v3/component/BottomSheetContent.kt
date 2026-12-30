@@ -1,6 +1,5 @@
 package io.channel.bezier.v3.component
 
-import android.content.res.Configuration.UI_MODE_NIGHT_YES
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,7 +15,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.channel.bezier.BezierTheme
@@ -131,75 +129,3 @@ private val HeaderItemSpacing: Dp = 4.dp
 private val ContentTopPadding: Dp = 12.dp
 private val ContentHorizontalPadding: Dp = 10.dp
 private const val TitleMaxLines: Int = 2
-
-@Composable
-private fun BottomSheetContentPreviewContent() {
-    BezierTheme {
-        Column(
-                modifier = Modifier
-                        .background(BezierTheme.colorsV3.surfaceLow)
-                        .padding(24.dp),
-                verticalArrangement = Arrangement.spacedBy(24.dp),
-        ) {
-            BottomSheetContentPreviewSurface {
-                BottomSheetContent(
-                        title = "Title",
-                        description = "Description",
-                        showGrabber = true,
-                ) {
-                    BottomSheetContentPreviewBody()
-                }
-            }
-
-            BottomSheetContentPreviewSurface {
-                BottomSheetContent(title = "Title") {
-                    BottomSheetContentPreviewBody()
-                }
-            }
-
-            BottomSheetContentPreviewSurface {
-                BottomSheetContent(showGrabber = true) {
-                    BottomSheetContentPreviewBody()
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun BottomSheetContentPreviewSurface(content: @Composable () -> Unit) {
-    Box(
-            modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp))
-                    .background(BezierTheme.colorsV3.surfaceDefault),
-    ) {
-        content()
-    }
-}
-
-@Composable
-private fun BottomSheetContentPreviewBody() {
-    Box(
-            modifier = Modifier
-                    .fillMaxWidth()
-                    .height(96.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(BezierTheme.colorsV3.surfaceLow),
-    ) {
-        BezierText(
-                text = "content",
-                typo = BezierTypo.TextMedium,
-                modifier = Modifier.padding(16.dp),
-                color = BezierTheme.colorsV3.textNeutralDefault,
-        )
-    }
-}
-
-@Preview(showBackground = true, widthDp = 360)
-@Composable
-private fun BottomSheetContentPreview() = BottomSheetContentPreviewContent()
-
-@Preview(showBackground = true, widthDp = 360, uiMode = UI_MODE_NIGHT_YES)
-@Composable
-private fun BottomSheetContentDarkPreview() = BottomSheetContentPreviewContent()

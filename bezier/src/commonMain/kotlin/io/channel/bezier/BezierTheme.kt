@@ -3,6 +3,7 @@ package io.channel.bezier
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.material.LocalContentColor
 import androidx.compose.material.LocalRippleConfiguration
+import androidx.compose.material.LocalTextStyle
 import androidx.compose.material.RippleConfiguration
 import androidx.compose.material.ripple.RippleAlpha
 import androidx.compose.material.ripple
@@ -14,6 +15,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.text.font.FontFamily
 import io.channel.bezier.color.BezierSemanticColorV3
 import io.channel.bezier.color.Colors
 import io.channel.bezier.color.DarkColor
@@ -56,11 +58,15 @@ fun BezierTheme(
                 ),
         )
     }
+    val fontFamily = BezierTheme.fontFamily
+    val textStyle = LocalTextStyle.current.let { if (fontFamily == null) it else it.copy(fontFamily = fontFamily) }
+
     CompositionLocalProvider(
             LocalColors provides colors,
             LocalColorsV3 provides colorsV3,
             LocalIndication provides ripple(),
             LocalRippleConfiguration provides rippleConfiguration,
+            LocalTextStyle provides textStyle,
     ) {
         content()
     }
@@ -88,6 +94,13 @@ object BezierTheme {
     }
 
     var isDark by mutableStateOf(false)
+
+    /**
+     * 앱 전체에서 쓸 글꼴입니다. 폰트 파일은 앱이 갖고, 앱 시작 시 한 번 등록합니다. null이면 시스템 글꼴을 씁니다.
+     *
+     * Bezier 컴포넌트와 [BezierTheme] 안의 Material `Text`에 적용됩니다. 고정폭인 Code 타이포그래피에는 적용되지 않습니다.
+     */
+    var fontFamily: FontFamily? by mutableStateOf(null)
 }
 
 internal val LocalColors = staticCompositionLocalOf { lightColors() }

@@ -191,6 +191,7 @@ fun Tag(
                         .clipToBounds(),
                 style = TextStyle(
                         fontSize = size.textSize,
+                        fontFamily = BezierTheme.fontFamily,
                         color = colorResource(id = R.color.text_neutral),
                         platformStyle = PlatformTextStyle(includeFontPadding = false),
                 ),
