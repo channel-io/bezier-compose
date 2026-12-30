@@ -1,6 +1,5 @@
 package io.channel.bezier.v3.component
 
-import android.content.res.Configuration.UI_MODE_NIGHT_YES
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -21,7 +20,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.shadow.Shadow
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
@@ -31,7 +29,6 @@ import io.channel.bezier.BezierTheme
 import io.channel.bezier.component.BezierText
 import io.channel.bezier.icon.CancelSmall
 import io.channel.bezier.icon.ChevronSmallRight
-import io.channel.bezier.icon.Plus
 import io.channel.bezier.interaction.BezierComponentInteraction
 import io.channel.bezier.typography.BezierTypo
 import io.channel.bezier.typography.BezierWeight
@@ -160,47 +157,3 @@ private val FloatingBannerShadowSpread: Dp = 0.dp
 private val FloatingBannerShadowOffsetY: Dp = 4.dp
 private val FloatingBannerIconLength: Dp = 20.dp
 private val FloatingBannerActionSlotSize: Dp = 30.dp
-
-@Composable
-private fun FloatingBannerMatrix() {
-    BezierTheme {
-        Column(
-                modifier = Modifier
-                        .background(BezierTheme.colorsV3.surfaceDefault)
-                        .padding(24.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            FloatingBannerClickArea.entries.forEach { clickArea ->
-                FloatingBanner(
-                        title = "Banner Title",
-                        description = "Banner description text goes here.",
-                        clickArea = clickArea,
-                        onClick = {},
-                )
-                FloatingBanner(
-                        title = "Banner Title",
-                        description = "Banner description text goes here.",
-                        clickArea = clickArea,
-                        leadingIcon = { iconSize ->
-                            Icon(
-                                    modifier = Modifier.size(iconSize),
-                                    imageVector = BezierIcons.Plus.imageVector,
-                                    tint = BezierTheme.colorsV3.iconNeutralDefault,
-                                    contentDescription = null,
-                            )
-                        },
-                        onClick = {},
-                )
-            }
-            FloatingBanner(
-                    description = "Banner description text goes here.",
-                    clickArea = FloatingBannerClickArea.None,
-            )
-        }
-    }
-}
-
-@Preview(showBackground = true, widthDp = 400)
-@Preview(showBackground = true, widthDp = 400, uiMode = UI_MODE_NIGHT_YES)
-@Composable
-private fun FloatingBannerMatrixPreview() = FloatingBannerMatrix()
